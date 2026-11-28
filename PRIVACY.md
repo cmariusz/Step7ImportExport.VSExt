@@ -2,7 +2,7 @@
 
 **Product:** CMsoft Import for Step7 (formerly Step7 Import/Export) — Visual Studio Code extension (`MariuszCzyrnek.step7-import`)
 **Controller:** Mariusz Czyrnek CM-SOFT, trading as CMsoft, Kornatka 23, 32-410 Dobczyce, Poland, NIP PL 894-253-07-59 — `office@cmsoft.com.pl`
-**Version:** 1.3 — 2026-10-23 (applies to extension version 3.0.0 and later)
+**Version:** 1.4 — 2026-11-27 (applies to extension version 3.0.0 and later)
 
 ---
 
@@ -13,8 +13,8 @@
 | Does the extension collect telemetry or usage analytics? | **No.** |
 | Does it send your project files, PLC programs, symbol tables or source code to the Licensor? | **No.** The extension itself keeps everything on your machine. |
 | Can project data reach an AI provider? | **Yes, if you connect an AI Assistant** (for example GitHub Copilot through the `step7_*` tools or the `@step7` chat participant). The assistant receives the results of the tools it calls and forwards them to its model provider — see Section 2a. |
-| Does it phone home on start-up? | **Not for Free Features.** The extension contacts the license server at start-up only when a license is stored on the computer and it is the first start after an update of the extension or the license is close to or past its end date (license check), or when a purchase started in the license panel has not reached the computer yet (Section 3). The license panel — which opens by itself on the first start of a new major version and, at most once a day, when a license is about to expire or has expired — loads the current plans from the license server; this request carries no personal data. |
-| What leaves your machine? | Only what you submit when you start a trial, buy, activate, refresh or cancel a license (Section 3), the license checks described in Section 3, data forwarded by AI Assistants you connect (Section 2a), and requests the Visual Studio Code Marketplace / Open VSX make to deliver updates (Section 5). |
+| Does it phone home on start-up? | **Not for Free Features.** When a license is stored on the computer, the extension confirms it with the license server at every start, every two hours while it runs and once when VS Code closes (license check-in); it also contacts the server when a purchase started in the license panel has not reached the computer yet (Section 3). The license panel — which opens by itself on the first start of a new major version and, at most once a day, when a license is about to expire or has expired — loads the current plans from the license server; this request carries no personal data. |
+| What leaves your machine? | Only what you submit when you start a trial, buy, activate, refresh, move, release or cancel a license or change its number of Seats (Section 3), the license check-ins described in Section 3, data forwarded by AI Assistants you connect (Section 2a), and requests the Visual Studio Code Marketplace / Open VSX make to deliver updates (Section 5). |
 
 ## 2. Data processed locally only
 
@@ -56,24 +56,34 @@ issue.
 ## 3. Data processed for trials and licenses
 
 Free Features need no license and send nothing to the Licensor. A trial, a
-purchase, the activation, refresh or cancellation of a license happen only
-when you request them in the license panel or with a license command; the
-panel asks for your consent before an order. The following data may then be
-transmitted to the Licensor (its license server) or to the payment provider
-acting as merchant of record:
+purchase, the activation, refresh, move, release or cancellation of a license
+and a change of its number of Seats happen only when you request them in the
+license panel or with a license command; the panel asks for your consent
+before an order. Once a license is stored on the computer, the extension also
+confirms it with the license server by itself (license check-in). The
+following data may then be transmitted to the Licensor (its license server) or
+to the payment provider acting as merchant of record:
 
 | Data | Purpose | Legal basis (GDPR) |
 | --- | --- | --- |
 | E-mail address you enter | Issuing and delivering the license key, license support | Art. 6(1)(b) — performance of a contract |
 | Company name and country you enter in the order form (your name instead of a company if you buy as a consumer) | Identifying the licensee on the license (the company also appears in the license key), license administration and support | Art. 6(1)(b) — performance of a contract |
 | Billing data | Invoicing, tax obligations | Art. 6(1)(b) and 6(1)(c) |
-| Derived hardware identifier and the four one-way hashes of machine characteristics it is computed from (never the raw serial numbers) | Binding each license to the one workstation it covers, preventing abuse | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
+| Derived hardware identifier and the four one-way hashes of machine characteristics it is computed from (never the raw serial numbers) | Binding each Seat of a license to the workstation it covers, preventing abuse | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
 | Product name, extension version, operating-system version | Issuing a compatible key, technical support | Art. 6(1)(b) |
 | Version of the license terms you accepted and the time of acceptance | Proof that the license terms were accepted before the license was issued | Art. 6(1)(b) and 6(1)(f) — legitimate interest in documenting the contract |
 | License status, activation and deactivation events | Seat management, revocation | Art. 6(1)(b) |
 | E-mail address and hardware identifier sent when the extension fetches a license bought for this computer — *Refresh license status*, and a purchase whose license panel was closed before the payment was confirmed (checked at start-up and when the panel opens, for at most 7 days) | Delivering the purchased license to the computer it was bought for: it is handed out only to a computer holding a seat of the license and only for an e-mail address the license belongs to; recording that the key reached the extension | Art. 6(1)(b) |
-| License key (license identifier, e-mail address, company, hardware identifier, validity) sent for license checks — once at the first start after an update of the extension, within 7 days before the end of the license and after it, when the license panel opens, on *Refresh license status*, once after you enter a key — and when you cancel a subscription | Delivering renewed keys, showing the plan and renewal status, cancelling the subscription at your request, removing revoked licenses from the computer | Art. 6(1)(b) and 6(1)(f) |
+| License check-in: the license key (license identifier, e-mail address, company, hardware identifier, validity), the derived hardware identifier of the computer at that moment, a random identifier of the VS Code window and the extension version — at every start of the extension, every two hours while it runs, when VS Code closes, when the license panel opens, on *Refresh license status* and once after you enter a key; the license key also when you cancel a subscription, release the license or change its number of Seats (the license server then asks Paddle to change the quantity of your subscription) | Confirming that the license is still valid (renewing its 30-day offline period), delivering renewed keys, showing the plan and renewal status, cancelling the subscription, releasing the license or changing its number of Seats at your request, removing moved or revoked licenses from the computer, detecting the use of one license on more workstations at the same time than it has Seats | Art. 6(1)(b) and 6(1)(f) — legitimate interest in protecting against unlicensed use |
+| Country of the network connection of each check-in, derived on the license server from the IP address (the IP address itself is not stored) | Evidence when a license is used in several places at the same time | Art. 6(1)(f) |
+| Moving a license to another computer: the e-mail address, company and country you enter, and the confirmation code sent to the e-mail address of the license | Confirming that you own the license before it is activated on another computer | Art. 6(1)(b) |
 | For a free trial: the hardware identifier and the e-mail address | Granting one trial per product, computer and e-mail address | Art. 6(1)(f) — legitimate interest in preventing repeated trials |
+
+**Automated block.** If more workstations use one license at the same time than
+it has Seats, the license server blocks the license automatically (Article 22
+GDPR): the extension shows the license number and a button to contact us. You
+may ask for the decision to be reviewed by a person, to express your point of
+view and to contest it; we answer within two business days.
 
 *Order by e-mail* opens a message in your own e-mail program, addressed to the
 Licensor, with your e-mail address, company, country, hardware identifier,
@@ -91,6 +101,13 @@ watch tables, project names or file contents.
 - Activation and license records (e-mail, company, country, hardware identifier
   hash, license status, when the license key reached the extension): for the
   duration of the license plus 12 months, for renewal and dispute handling.
+- Check-in records (time, hardware identifier of the computer, window
+  identifier, extension version, country of the connection): 90 days; the
+  evidence of a block stays with the license's activation records.
+- Codes for moving a license: 30 days (only a one-way hash of the code).
+- Free-trial records (hardware identifier hash, e-mail address, product, dates):
+  as long as the product offers a free trial, so that each computer and e-mail
+  address gets one trial.
 - On your computer, a purchase started in the license panel is noted (e-mail
   address, start time) until its license arrives, for at most 7 days.
 - Support correspondence: up to 24 months from the last message.
@@ -151,9 +168,10 @@ machine, the license key is stored using Visual Studio Code SecretStorage and
 the Windows Data Protection API (DPAPI); it is not written to `settings.json`
 and is not included in Settings Sync. The extension also keeps, in Visual
 Studio Code's local extension storage (not included in Settings Sync), the
-history of your acceptances of the license terms, the last renewal status of
-each license and, until its license arrives, the e-mail address of a purchase
-in progress.
+history of your acceptances of the license terms, the last renewal or check-in
+status of each license and, until its license arrives, the e-mail address of a
+purchase in progress. The numbers of licenses the license server blocked are
+kept encrypted next to the license key until the block is lifted.
 
 The CLI bridge token in `.step7/` is regenerated for every session; do not
 commit it to version control. How to report a security vulnerability is

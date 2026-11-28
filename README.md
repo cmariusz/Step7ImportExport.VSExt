@@ -1,5 +1,5 @@
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-3.5.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.6.0-blue)](CHANGELOG.md)
 <!-- /VERSION-BADGE -->
 
 [![VS Code](https://img.shields.io/badge/VS%20Code-%3E%3D1.95.0-blue?logo=visual-studio-code)](https://code.visualstudio.com/)
@@ -33,7 +33,7 @@
 
 - **FREE limits:** one operation is one command — a program, all programs, a block folder, a selection, the symbol table, an export via SIMATIC Manager — or one AI tool call. It counts the blocks it reads from or writes to Step7 (the symbol table, a watch table and the hardware configuration count as one object); an operation with more than 10 blocks is refused before anything is read or sent (import or export a block folder or a selection). After an operation the next import or export is available 15 minutes later.
 - **14-day free trial**, no payment details needed: **CMsoft Import for Step7: Manage License / Subscription** → *Try for free*.
-- Subscription (monthly or yearly, renews automatically): **CMsoft Import for Step7: Buy License** — prices on the [pricing page](https://extensions.cmsoft.com.pl/pricing?product=step7-import). A license covers one Seat (one named user on one activated workstation).
+- Subscription (monthly or yearly, renews automatically): **CMsoft Import for Step7: Buy License** — prices on the [pricing page](https://extensions.cmsoft.com.pl/pricing?product=step7-import). Each Seat covers one named user on one activated workstation; one purchase can cover several computers (one license with that many Seats).
 - The license is shown in the shared **CMsoft** status bar item (one item for all installed CMsoft extensions) and in the *Connection* view; both open the license panel. The CMsoft item also lists the user manuals of the installed CMsoft extensions under **Manuals** (**Help: CMsoft Manuals…** in the Command Palette lists them alone).
 
 ---
@@ -325,7 +325,7 @@ The settings `step7Import.license.*` (license server, activation e-mail, purchas
 | `CMsoft Import for Step7: Generate Activation Token`        | Create an activation request for an activation by e-mail          |
 | `CMsoft Import for Step7: Copy Hardware ID`                 | Copy the hardware ID of this computer                              |
 | `CMsoft Import for Step7: Save License Key to File`         | Save the license key as a file                                     |
-| `CMsoft Import for Step7: Deactivate License on this Computer` | Remove the license from this computer; its seat stays assigned to it - to move the license to another computer, contact the vendor |
+| `CMsoft Import for Step7: Deactivate License on this Computer` | Remove the license from this computer; its seat stays assigned to it - *Release license from this computer* in the license panel gives the seat back |
 
 ---
 

@@ -4,6 +4,26 @@ All notable changes to the **CMsoft Import for Step7** extension (formerly Step7
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.0] - 2026-11-27
+
+### Added
+
+- **Move a license to another computer** — **Release license from this computer** in the license panel gives the seat back. On the other computer choose **I already have a license**, enter the e-mail address, company and country of the purchase, then the code sent to that e-mail address. If the old computer is broken or out of reach, the new one can take its seat over; the old computer loses the license when it next starts the extension. A seat can change computers 3 times in 30 days. Free trials cannot be moved.
+- **License check at every start** — the extension confirms the license with the CMsoft license server at every start and every two hours while it runs. Without a connection PRO keeps working for 30 days after the last confirmation, and a reminder appears in the last week. Licenses CMsoft issues for computers without internet can work offline without this limit.
+- **One license for several computers** — the purchase page asks for the number of computers; you get one license with that many seats (one license ID, one e-mail address, one invoice). Each other computer activates it with **I already have a license**.
+- **Change seats** — **Change seats…** in the license panel adds computers to a subscription, or removes free ones. **Show price** shows what is charged now for the rest of the period and what each renewal costs; the change is confirmed before Paddle charges it.
+- **Blocked license** — if more computers use one license at the same time than it has seats, the license server blocks it. PRO features stop, and the extension shows the license number with a **Contact CMsoft** button. Once CMsoft has unblocked the license, **Refresh license status** brings PRO back.
+
+### Changed
+
+- **License validity** — the license panel and the CMsoft status bar item show the end of the license, and the panel shows the date of the next online check separately.
+- **License documents** — EULA 1.3, Terms of Sale 1.4 and Privacy Policy 1.4 describe moving licenses, the online check and the automatic block.
+- **License panel buttons** — **Refresh license status**, **Release license from this computer**, **Change seats…** and the other buttons of the license panel have an outline and a hover colour, so they look like buttons in every colour theme.
+
+### Fixed
+
+- **License panel after Activate License Key** — after you enter the key of another license, the panel shows that license's plan, renewal and seats right away, not the previous license's until **Refresh license status**.
+
 ## [3.5.0] - 2026-11-05
 
 ### Added
