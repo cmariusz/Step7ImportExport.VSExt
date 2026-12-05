@@ -4,6 +4,12 @@ All notable changes to the **CMsoft Import for Step7** extension (formerly Step7
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.7.0] - 2026-12-05
+
+### Fixed
+
+- **License check-in** — closing or reloading a VS Code window was not reported to the license server, and with several windows open only one of them checked in every two hours. Now every window checks in at its start and every two hours, and reports when it closes, as the privacy policy describes.
+
 ## [3.6.0] - 2026-11-27
 
 ### Added
