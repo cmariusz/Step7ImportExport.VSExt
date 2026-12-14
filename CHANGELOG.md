@@ -4,6 +4,12 @@ All notable changes to the **CMsoft Import for Step7** extension (formerly Step7
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.8.0] - 2026-12-14
+
+### Fixed
+
+- **The `.step7` folder in Git** — it holds the port and token of the MCP server and the CLI bridge, and only **Prepare Workspace** kept it out of Git. The folder now has a `.gitignore` of its own, also in FREE, and is removed when VS Code no longer needs it.
+
 ## [3.7.0] - 2026-12-05
 
 ### Fixed

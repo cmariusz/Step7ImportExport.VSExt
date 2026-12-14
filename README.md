@@ -1,5 +1,5 @@
 <!-- VERSION-BADGE -->
-[![Version](https://img.shields.io/badge/version-3.7.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.8.0-blue)](CHANGELOG.md)
 <!-- /VERSION-BADGE -->
 
 [![VS Code](https://img.shields.io/badge/VS%20Code-%3E%3D1.95.0-blue?logo=visual-studio-code)](https://code.visualstudio.com/)
@@ -209,7 +209,7 @@ The extension can expose a localhost-only JSON bridge for scripts and MCP server
 - **Connection view** — click the **CLI Bridge** row (or the terminal icon in the view title)
 - **Command Palette** — **Step7: Start CLI Bridge**
 
-While it runs, `.step7/cli.json` in the workspace holds the local port and a per-session token. **Add `.step7/` to your `.gitignore`** and never commit the file; read it again after VS Code restarts, as port and token change.
+While it runs, `.step7/cli.json` in the workspace holds the local port and a per-session token. The `.step7/` folder has a `.gitignore` of its own, so Git ignores it; never commit or share the file; read it again after VS Code restarts, as port and token change.
 
 The bridge is plain HTTP, so any language works — PowerShell needs nothing else installed:
 
